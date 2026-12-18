@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная — Finance Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__brand-wrap">
+        <a href="index.html" class="header__brand">Finance Tracker</a>
+        <span class="header__period js-current-period"></span>
+      </div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link nav__link--active" aria-current="page">Главная</a>
+        <a href="transactions.html" class="nav__link">Транзакции</a>
+        <a href="analytics.html" class="nav__link">Аналитика</a>
+      </nav>
+      <div class="header__actions">
+        <button id="btn-theme" class="btn btn--icon" type="button" title="Сменить тему" aria-label="Сменить тему">☀️</button>
+      </div>
+    </header>
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary" aria-label="Сводка">
+      <div class="card card--balance">
+        <div class="card__label">Доступный баланс</div>
+        <div class="card__value" id="balance">0 ₽</div>
+      </div>
+      <div class="card card--income">
+        <div class="card__label">Всего доходов</div>
+        <div class="card__value" id="total-income">0 ₽</div>
+        <div class="card__sub" id="period-income">за месяц: 0 ₽</div>
+      </div>
+      <div class="card card--expense">
+        <div class="card__label">Всего расходов</div>
+        <div class="card__value" id="total-expense">0 ₽</div>
+        <div class="card__sub" id="period-expense">за месяц: 0 ₽</div>
+      </div>
+    </section>
+
+    <!-- MAIN GRID: FORM + RECENT TRANSACTIONS -->
+    <div class="dashboard-grid">
+      <section class="form-section" aria-label="Добавить транзакцию">
+        <h2 class="section-title section-title--blue">Добавить транзакцию</h2>
+        <form id="transaction-form" class="form" novalidate>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="tx-type">Тип</label>
+              <select id="tx-type" name="type" required>
+                <option value="expense">Расход</option>
+                <option value="income">Доход</option>
+              </select>
+            </div>
+            <div class="form__group">
+              <label for="tx-category">Категория</label>
+              <select id="tx-category" name="category" required></select>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="tx-amount">Сумма (₽)</label>
+              <input id="tx-amount" name="amount" type="number"
+                     min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="form__group">
+              <label for="tx-date">Дата</label>
+              <input id="tx-date" name="date" type="date" required>
+            </div>
+          </div>
+          <div class="form__group form__group--full">
+            <label for="tx-comment">Комментарий (необязательно)</label>
+            <input id="tx-comment" name="comment" type="text"
+                   maxlength="100" placeholder="Например: продукты на неделю">
+          </div>
+          <button type="submit" id="btn-submit" class="btn btn--primary">Добавить операцию</button>
+        </form>
+      </section>
+
+      <section class="panel panel--mint" aria-label="Последние транзакции">
+        <div class="section-header">
+          <h2 class="section-title section-title--mint">Последние транзакции</h2>
+          <a href="transactions.html" class="section-link">Все транзакции →</a>
+        </div>
+        <div id="recent-transactions-list" class="transactions-list">
+          <!-- Заполняется динамически -->
+        </div>
+        <div id="recent-empty-state" class="empty-state" hidden>
+          Нет транзакций. Добавьте первую!
+        </div>
+      </section>
+    </div>
+
+    <!-- ACTIONS -->
+    <section class="actions" aria-label="Действия">
+      <button id="btn-export" class="btn" type="button">📤 Экспорт JSON</button>
+      <button id="btn-import" class="btn" type="button">📥 Импорт JSON</button>
+      <input id="file-import" type="file" accept="application/json" hidden>
+      <button id="btn-clear" class="btn btn--danger" type="button">🗑 Очистить всё</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <small>Данные хранятся только в вашем браузере 🔒</small>
+    </footer>
+
+  </div>
+
+  <!-- MODAL: подтверждение -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-message">
+    <div class="modal__content">
+      <p id="modal-message">Вы уверены?</p>
+      <div class="modal__actions" id="modal-actions">
+        <button id="modal-cancel" class="btn" type="button">Отмена</button>
+        <button id="modal-secondary" class="btn btn--primary" type="button" hidden>Добавить</button>
+        <button id="modal-confirm" class="btn btn--danger" type="button">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST: уведомления -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

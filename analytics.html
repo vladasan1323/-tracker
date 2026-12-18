@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитика — Finance Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__brand-wrap">
+        <a href="index.html" class="header__brand">Finance Tracker</a>
+        <span class="header__period js-current-period"></span>
+      </div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link">Главная</a>
+        <a href="transactions.html" class="nav__link">Транзакции</a>
+        <a href="analytics.html" class="nav__link nav__link--active" aria-current="page">Аналитика</a>
+      </nav>
+      <div class="header__actions">
+        <button id="btn-theme" class="btn btn--icon" type="button" title="Сменить тему" aria-label="Сменить тему">☀️</button>
+      </div>
+    </header>
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary" aria-label="Сводка">
+      <div class="card card--balance">
+        <div class="card__label">Доступный баланс</div>
+        <div class="card__value" id="balance">0 ₽</div>
+      </div>
+      <div class="card card--income">
+        <div class="card__label">Всего доходов</div>
+        <div class="card__value" id="total-income">0 ₽</div>
+        <div class="card__sub" id="period-income">за месяц: 0 ₽</div>
+      </div>
+      <div class="card card--expense">
+        <div class="card__label">Всего расходов</div>
+        <div class="card__value" id="total-expense">0 ₽</div>
+        <div class="card__sub" id="period-expense">за месяц: 0 ₽</div>
+      </div>
+    </section>
+
+    <!-- DONUT OVERVIEW (СВОДКА ДВИЖЕНИЯ СРЕДСТВ) -->
+    <section class="stats stats--blue" aria-label="Сводка движения средств">
+      <div class="stats__header">
+        <h1 class="section-title section-title--blue">Сводка движения средств (месяц)</h1>
+        <div class="stats__avg" id="donut-turnover">Оборот: 0 ₽</div>
+      </div>
+      <div id="donut-container" class="donut-layout"></div>
+    </section>
+
+    <!-- CATEGORY TABLES: EXPENSES (PINK) & INCOME (MINT) -->
+    <div class="dashboard-grid">
+      <section class="stats stats--pink" id="stats-section" aria-label="Статистика расходов за месяц">
+        <div class="stats__header">
+          <h2 class="section-title section-title--pink">Расходы за текущий месяц</h2>
+          <div class="stats__avg" id="avg-daily-expense">Средний расход в день: 0 ₽</div>
+        </div>
+        <div id="stats-bars" class="stats__bars"></div>
+        <div id="stats-top" class="stats__top"></div>
+      </section>
+
+      <section class="stats stats--mint" id="income-stats-section" aria-label="Статистика доходов за месяц">
+        <div class="stats__header">
+          <h2 class="section-title section-title--mint">Доходы за текущий месяц</h2>
+          <div class="stats__avg" id="month-income-total">Всего за месяц: 0 ₽</div>
+        </div>
+        <div id="income-stats-bars" class="stats__bars"></div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <small>Данные хранятся только в вашем браузере 🔒</small>
+    </footer>
+
+  </div>
+
+  <!-- MODAL: подтверждение -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-message">
+    <div class="modal__content">
+      <p id="modal-message">Вы уверены?</p>
+      <div class="modal__actions" id="modal-actions">
+        <button id="modal-cancel" class="btn" type="button">Отмена</button>
+        <button id="modal-secondary" class="btn btn--primary" type="button" hidden>Добавить</button>
+        <button id="modal-confirm" class="btn btn--danger" type="button">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST: уведомления -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

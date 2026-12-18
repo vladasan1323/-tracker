@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Транзакции — Finance Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__brand-wrap">
+        <a href="index.html" class="header__brand">Finance Tracker</a>
+        <span class="header__period js-current-period"></span>
+      </div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link">Главная</a>
+        <a href="transactions.html" class="nav__link nav__link--active" aria-current="page">Транзакции</a>
+        <a href="analytics.html" class="nav__link">Аналитика</a>
+      </nav>
+      <div class="header__actions">
+        <button id="btn-theme" class="btn btn--icon" type="button" title="Сменить тему" aria-label="Сменить тему">☀️</button>
+      </div>
+    </header>
+
+    <!-- FILTERS -->
+    <section class="filters" aria-label="Фильтры">
+      <input id="filter-search" type="search" placeholder="🔍 Поиск по комментарию..." aria-label="Поиск по комментарию">
+      <select id="filter-type" aria-label="Фильтр по типу">
+        <option value="all">Все типы</option>
+        <option value="income">Доходы</option>
+        <option value="expense">Расходы</option>
+      </select>
+      <select id="filter-category" aria-label="Фильтр по категории">
+        <option value="all">Все категории</option>
+      </select>
+      <select id="filter-period" aria-label="Фильтр по периоду">
+        <option value="all">Всё время</option>
+        <option value="week">Неделя</option>
+        <option value="month" selected>Месяц</option>
+        <option value="year">Год</option>
+      </select>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="panel panel--blue history" aria-label="История транзакций">
+      <div class="section-header">
+        <h1 class="section-title section-title--blue">Журнал транзакций</h1>
+        <span id="transactions-count" class="section-meta"></span>
+      </div>
+      <div id="transactions-list" class="transactions-list">
+        <!-- Заполняется динамически -->
+      </div>
+      <div id="empty-state" class="empty-state" hidden>
+        Нет транзакций. Добавьте первую!
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <small>Данные хранятся только в вашем браузере 🔒</small>
+    </footer>
+
+  </div>
+
+  <!-- MODAL: подтверждение -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-message">
+    <div class="modal__content">
+      <p id="modal-message">Вы уверены?</p>
+      <div class="modal__actions" id="modal-actions">
+        <button id="modal-cancel" class="btn" type="button">Отмена</button>
+        <button id="modal-secondary" class="btn btn--primary" type="button" hidden>Добавить</button>
+        <button id="modal-confirm" class="btn btn--danger" type="button">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST: уведомления -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
